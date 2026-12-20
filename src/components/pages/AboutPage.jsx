@@ -31,15 +31,16 @@ export default function AboutPage() {
 const StyledGridContainer = styled.div`
   display: grid;
   grid-template-columns: 1fr;
-  width: 600px;
+  width: 100%;
+  max-width: 600px;
   gap: 25px;
   @media screen and (max-width: 640px) {
     max-width: 400px;
+    padding: 0 var(--padding-s);
   }
   @media screen and (max-width: 400px) {
     max-width: 330px;
     gap: 10px;
-    grid-template-rows: repeat(3);
   }
 `;
 

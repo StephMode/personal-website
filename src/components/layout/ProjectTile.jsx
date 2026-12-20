@@ -18,11 +18,11 @@ export default function ProjectTile({
       <StyledProjectCardWrapperInside>
         <h2>{projectTitle}</h2>
         <StyledParagraph>{projectDescription}</StyledParagraph>
-        <ul>
+        <StyledBadgeList>
           {projectTechnologies.map((tech) => {
             return <Badge tech={tech} badgeTheme={"tech"} />;
           })}
-        </ul>
+        </StyledBadgeList>
         <ProjektLinks
           projectRepoLink={projectRepoLink}
           projectDemoLink={projectDemoLink}
@@ -35,7 +35,6 @@ export default function ProjectTile({
 const StyledProjectCard = styled.div`
   display: flex;
   align-items: center;
-  max-height: 300px;
   padding: var(--padding-s);
   background-color: var(--backgroundColor-element-light);
   box-shadow: 5px 5px 0.75px var(--boxShadow-color-light);
@@ -67,6 +66,10 @@ const StyledParagraph = styled.p`
   @media screen and (max-width: 840px) {
     font-size: var(--fontSize-paragraph-mobile);
   }
+`;
+
+const StyledBadgeList = styled.ul`
+  flex-wrap: wrap;
 `;
 
 const StyledImageLink = styled.a`

@@ -43,11 +43,17 @@ export default createGlobalStyle`
   --padding-xs: 5px;
   --padding-s: 10px;
 
+  --navbar-height: 50px;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+
+  @media screen and (max-width: 450px) {
+    --navbar-height: 40px;
+  }
 }
 
 * {

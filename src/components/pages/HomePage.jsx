@@ -20,13 +20,14 @@ export default function HomePage() {
 
 const StyledGridContainer = styled.div`
   display: grid;
-  max-width: 700px;
+  width: 100%;
+  max-width: 840px;
   min-height: 400px;
-  grid-template-columns: repeat(2, minmax(420px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(300px, 1fr));
 
   @media screen and (max-width: 840px) {
-    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(150px, 1fr));
   }
 `;
@@ -35,7 +36,7 @@ const StyledGridElementName = styled.h2`
   justify-self: flex-end;
   align-self: flex-end;
   text-align: right;
-  font-size: var(--fontSize-subTitle);
+  font-size: clamp(28px, 10vw, var(--fontSize-subTitle));
   padding-right: var(--padding-s);
   @media screen and (max-width: 840px) {
     grid-row: 1 / 1;
