@@ -76,7 +76,9 @@ ul {
 
 @font-face {
   font-family: "Outfit";
-  src: url("/public/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+  src: url("/fonts/Outfit-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 body {
