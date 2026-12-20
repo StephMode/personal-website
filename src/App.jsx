@@ -1,4 +1,4 @@
-import styled, { ThemeProvider } from "styled-components";
+import styled from "styled-components";
 import Navbar from "./components/layout/Navbar";
 import HomePage from "./components/pages/HomePage";
 import AboutPage from "./components/pages/AboutPage";
@@ -12,11 +12,9 @@ export default function App() {
         <Navbar />
       </StyledHeader>
       <main>
-        <ThemeProvider theme={homePage}>
-          <StyledSection id="home">
-            <HomePage />
-          </StyledSection>
-        </ThemeProvider>
+        <StyledSection id="home" $minHeight="100vh">
+          <HomePage />
+        </StyledSection>
 
         <StyledSection id="about">
           <AboutPage />
@@ -26,11 +24,9 @@ export default function App() {
           <ProjectsPage />
         </StyledSection>
 
-        <ThemeProvider theme={connectPage}>
-          <StyledSection id="connect">
-            <ConnectPage />
-          </StyledSection>
-        </ThemeProvider>
+        <StyledSection id="connect">
+          <ConnectPage />
+        </StyledSection>
       </main>
       <StyledFooter>
         Built with React & Vite | Stephan Model | 2025
@@ -48,27 +44,15 @@ const StyledHeader = styled.header`
 `;
 
 const StyledSection = styled.section`
-  height: ${(props) => props.theme.height};
+  min-height: ${({ $minHeight }) => $minHeight || "90vh"};
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding-top: 40px;
   gap: 10px;
-  height: 90vh;
+  scroll-margin-top: var(--navbar-height);
 `;
-
-StyledSection.defaultProps = {
-  theme: {
-    height: "",
-  },
-};
-const homePage = {
-  height: "100vh",
-};
-const connectPage = {
-  height: "90vh",
-};
 
 const StyledFooter = styled.footer`
   position: relative;
