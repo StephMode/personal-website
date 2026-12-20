@@ -36,7 +36,7 @@ const StyledGridElementName = styled.h2`
   justify-self: flex-end;
   align-self: flex-end;
   text-align: right;
-  font-size: clamp(28px, 10vw, var(--fontSize-subTitle));
+  font-size: clamp(28px, 11vw, var(--fontSize-subTitle));
   padding-right: var(--padding-s);
   @media screen and (max-width: 840px) {
     grid-row: 1 / 1;
